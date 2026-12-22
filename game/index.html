@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071321">
+  <title>Tidal Circuit · Neon Coast Run</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell" aria-label="Tidal Circuit kart racer">
+    <header class="brandbar">
+      <div class="brand"><span class="brand-mark">TC</span><span><b>TIDAL CIRCUIT</b><small>NEON COAST RUN</small></span></div>
+      <div class="status-pills"><span id="weatherPill">SEA STATE · CALM</span><span id="raceStatus">GRID READY</span></div>
+    </header>
+    <section class="race-frame">
+      <canvas id="raceCanvas" width="960" height="600" aria-label="Top-down kart race"></canvas>
+      <div id="titlePanel" class="glass-panel title-panel">
+        <p class="eyebrow">NIGHT TIDE GRAND PRIX · RACE 01</p>
+        <h1>NEON COAST<br><em>RUN</em></h1>
+        <p class="lede">Ride the floodline, chain drift sparks, and steal the inside shortcut.</p>
+        <button id="startButton" class="primary-button">LAUNCH RACE <span>↗</span></button>
+        <div class="control-strip"><span>WASD / ARROWS</span><span>SPACE · DRIFT</span><span>E · ITEM</span></div>
+      </div>
+      <div id="countdown" class="countdown" aria-live="polite"></div>
+      <div id="finishPanel" class="glass-panel finish-panel hidden">
+        <p class="eyebrow">CHECKERED FLAG · TIDAL CIRCUIT</p>
+        <h2 id="finishTitle">LINE HELD</h2>
+        <div class="finish-stats"><div><small>POSITION</small><b id="finishPosition">1ST</b></div><div><small>RACE TIME</small><b id="finishTime">00:00.00</b></div><div><small>BEST LAP</small><b id="finishLap">00:00.00</b></div></div>
+        <button id="restartButton" class="primary-button">RUN IT BACK <span>↻</span></button>
+      </div>
+      <div class="hud hud-top-left">
+        <div class="lap-card"><span>LAP</span><b id="lapValue">1 / 3</b><i id="lapBar"><u></u></i></div>
+        <div class="position-card"><b id="positionValue">1</b><span>/ 6</span></div>
+      </div>
+      <div class="hud hud-top-center">
+        <div class="item-card"><span class="item-label">HELD ITEM</span><b id="itemIcon">—</b><strong id="itemName">EMPTY</strong><small id="itemHint">Drive through a prism</small></div>
+      </div>
+      <div class="hud hud-top-right">
+        <div class="minimap-card"><div class="mini-title"><span>COURSE MAP</span><b>NEON COAST</b></div><canvas id="miniMap" width="220" height="134"></canvas><div class="map-key"><span><i class="dot you"></i> YOU</span><span><i class="dot rivals"></i> RIVALS</span></div></div>
+      </div>
+      <div class="hud hud-bottom-left">
+        <div class="speed-readout"><b id="speedValue">000</b><span>KM/H</span></div>
+        <div class="boost-meter"><div class="meter-label"><span>DRIFT CHARGE</span><b id="boostValue">0%</b></div><i><u id="boostBar"></u></i><small id="boostHint">Hold SPACE + steer</small></div>
+      </div>
+      <div class="hud hud-bottom-right"><div class="race-clock"><span>RACE TIME</span><b id="timeValue">00:00.00</b><small id="bestValue">BEST LAP · —</small></div></div>
+      <div id="toast" class="toast"></div>
+      <div class="touch-controls" aria-label="Touch controls"><button data-touch="left">‹</button><button data-touch="drift">DRIFT</button><button data-touch="item">ITEM</button><button data-touch="right">›</button></div>
+    </section>
+    <footer class="footerline"><span>© 2026 TIDAL CIRCUIT LABS</span><span>OFFLINE PLAY · v1.0</span><span>FIND THE BLUE LINE</span></footer>
+  </main>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>

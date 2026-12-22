@@ -1,0 +1,5 @@
+[
+  { "name": "1-grid.jpg", "query": "?shot=start&seed=tidal" },
+  { "name": "2-race.jpg", "query": "?shot=play&seed=tidal" },
+  { "name": "3-finish.jpg", "query": "?shot=end&seed=tidal" }
+]
