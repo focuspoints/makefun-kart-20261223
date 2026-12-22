@@ -19,3 +19,6 @@ export const TRACK_POINTS = [
 export const ITEM_SPOTS = [0.09, 0.205, 0.335, 0.46, 0.585, 0.735, 0.87];
 export const SHORTCUT_START = 0.455;
 export const SHORTCUT_END = 0.54;
+export const SHORTCUT_LANE = -52;
+export const SHORTCUT_WIDTH = 22;
+export const SHORTCUT_BOOST = 0.012;

@@ -8,7 +8,9 @@ export function makeInput() {
   window.addEventListener('keydown', down, { passive: false }); window.addEventListener('keyup', up);
   document.querySelectorAll('[data-touch]').forEach((button) => {
     const action = button.dataset.touch;
-    const set = (event, value) => { event.preventDefault(); controls[action] = value; if (action === 'item' && value) controls.useItem = true; };
+    const touchMap = { accelerate: 'throttle', brake: 'brake' };
+    const control = touchMap[action] || action;
+    const set = (event, value) => { event.preventDefault(); controls[control] = value; if (action === 'item' && value) controls.useItem = true; };
     button.addEventListener('pointerdown', (event) => set(event, true));
     button.addEventListener('pointerup', (event) => set(event, false));
     button.addEventListener('pointercancel', (event) => set(event, false));

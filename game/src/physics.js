@@ -1,4 +1,4 @@
-import { ITEM_TYPES, SHORTCUT_END, SHORTCUT_START, TAU, TOTAL_LAPS } from './constants.js';
+import { ITEM_TYPES, SHORTCUT_BOOST, SHORTCUT_END, SHORTCUT_LANE, SHORTCUT_START, SHORTCUT_WIDTH, TAU, TOTAL_LAPS } from './constants.js';
 import { nearestProgress, pointAt } from './track.js';
 
 export function makeKart(index, track) {
@@ -10,6 +10,11 @@ export function makeKart(index, track) {
   return { index, name: ['YOU', 'MIRA', 'ORBIT', 'KITE', 'SALT', 'VOLT'][index], color: ['#ff62bc', '#5ae8ff', '#ffb24b', '#9c8cff', '#37e3a7', '#ff806e'][index], progress: grid.progress, lap: 0, lane: grid.lane, x: p.x, y: p.y, angle: p.angle, speed: 0, maxSpeed: index === 0 ? 238 : 215 + index * 4, accel: 152, drift: 0, driftCharge: 0, boost: 0, shield: 0, stun: 0, hitFlash: 0, item: index === 0 ? null : index % 2 ? 'pulse' : null, finished: false, finishTime: 0, lapTimes: [], lastLap: 0, routeOffset: 0, aiSeed: index * 17 + 4 };
 }
 
+export function shortcutBonus(kart, controls) {
+  if (!controls.drift || kart.progress < SHORTCUT_START || kart.progress > SHORTCUT_END) return 0;
+  return Math.abs(kart.lane - SHORTCUT_LANE) <= SHORTCUT_WIDTH ? SHORTCUT_BOOST : 0;
+}
+
 export function resetRace(track) {
   return Array.from({ length: 6 }, (_, index) => makeKart(index, track));
 }
@@ -19,6 +24,10 @@ function wrapDistance(a, b) {
   if (d < -0.5) d += 1;
   if (d > 0.5) d -= 1;
   return d;
+}
+
+function wrapAngle(angle) {
+  return ((angle + Math.PI) % TAU + TAU) % TAU - Math.PI;
 }
 
 function updateLap(kart, previousProgress, now, onLap) {
@@ -50,13 +59,18 @@ export function updatePlayer(kart, controls, track, dt, now, onLap) {
     kart.speed += boostPower * dt;
     kart.speed = Math.max(0, Math.min(surfaceLimit + boostPower, kart.speed));
     const turning = Math.min(1, kart.speed / 125) * (controls.drift ? 1.42 : 1);
-    kart.angle += steer * turning * dt * 2.2;
+    const laneRate = (controls.drift ? 88 : 54) * Math.min(1, kart.speed / 140);
+    kart.lane = Math.max(-58, Math.min(58, kart.lane + steer * laneRate * dt));
+    const lineAngle = pointAt(track, kart.progress, kart.lane).angle;
+    kart.angle += wrapAngle(lineAngle - kart.angle) * Math.min(1, dt * 5.2) + steer * turning * dt * 2.2;
     const grip = controls.drift && Math.abs(steer) ? 0.91 : 0.83;
     kart.x += Math.cos(kart.angle) * kart.speed * dt * 0.54;
     kart.y += Math.sin(kart.angle) * kart.speed * dt * 0.54;
     const nearest = nearestProgress(track, kart.x, kart.y);
     const progressDelta = wrapDistance(nearest.progress, previous);
-    if (Math.abs(progressDelta) < 0.035 && kart.speed > 24) kart.progress = (previous + Math.max(progressDelta, 0) * (0.65 + kart.speed / 460)) % 1;
+    if (Math.abs(progressDelta) < 0.035 && kart.speed > 24) {
+      kart.progress = (previous + Math.max(progressDelta, 0) * (0.65 + kart.speed / 460) + shortcutBonus(kart, controls) * dt) % 1;
+    }
     kart.x = lerp(kart.x, pointAt(track, kart.progress, kart.lane).x, (1 - grip) * dt * 7);
     kart.y = lerp(kart.y, pointAt(track, kart.progress, kart.lane).y, (1 - grip) * dt * 7);
   }

@@ -1,4 +1,4 @@
-import { ROAD_WIDTH, TAU, TRACK_POINTS } from './constants.js';
+import { ROAD_WIDTH, SHORTCUT_END, SHORTCUT_LANE, SHORTCUT_START, TAU, TRACK_POINTS } from './constants.js';
 
 function lerp(a, b, t) { return a + (b - a) * t; }
 function pointLerp(a, b, t) { return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) }; }
@@ -123,10 +123,10 @@ export function drawTrackDecor(ctx, track, time) {
     ctx.beginPath(); ctx.arc(0, 0, 4 + pulse * 2, 0, TAU); ctx.fill();
     ctx.restore();
   });
-  const shortcut = pointAt(track, 0.505, -132);
+  const shortcut = pointAt(track, (SHORTCUT_START + SHORTCUT_END) / 2, SHORTCUT_LANE);
   ctx.save(); ctx.translate(shortcut.x, shortcut.y); ctx.rotate(shortcut.angle);
-  ctx.globalAlpha = 0.72; ctx.strokeStyle = '#9c8cff'; ctx.lineWidth = 3; ctx.setLineDash([7, 8]);
-  ctx.beginPath(); ctx.moveTo(-42, 0); ctx.lineTo(42, 0); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = '#c98aff'; ctx.font = '800 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText('BLUE LINE', 0, -10);
+  ctx.globalAlpha = 0.82; ctx.strokeStyle = '#9c8cff'; ctx.lineWidth = 4; ctx.setLineDash([7, 8]);
+  ctx.beginPath(); ctx.moveTo(-78, 0); ctx.lineTo(78, 0); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#c98aff'; ctx.font = '800 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText('BLUE LINE · DRIFT', 0, -11);
   ctx.restore();
 }
