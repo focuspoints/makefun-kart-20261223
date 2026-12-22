@@ -2,3 +2,5 @@
 out-a/
 out-b/
 .DS_Store
+
+.codegraph/
